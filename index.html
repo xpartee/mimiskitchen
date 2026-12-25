@@ -626,6 +626,7 @@
       inset: 0;
       background: rgba(15, 8, 6, 0.68);
       backdrop-filter: blur(6px);
+      -webkit-backdrop-filter: blur(6px);
       display: none;
       align-items: center;
       justify-content: center;
@@ -633,6 +634,13 @@
       z-index: 120;
     }
     .backdrop.open { display: flex; }
+
+    /* Lighter, non-intrusive backdrop specifically for Promo Modal */
+    #promo-modal {
+      background: rgba(15, 8, 6, 0.42);
+      backdrop-filter: blur(3px);
+      -webkit-backdrop-filter: blur(3px);
+    }
 
     .modal-box {
       background: var(--white);
@@ -644,7 +652,17 @@
       animation: popIn 0.24s ease;
     }
 
-    .promo-box { max-width: 680px; max-height: 88vh; overflow-y: auto; padding: 24px; }
+    /* Compact ~60% Viewport Promo Pop-up */
+    .promo-box {
+      width: min(60vw, 570px);
+      max-width: 570px;
+      max-height: 60vh;
+      overflow-y: auto;
+      padding: 18px 20px;
+      border: 1.5px solid rgba(225, 45, 36, 0.18);
+      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.28);
+    }
+
     .admin-box { max-width: 780px; max-height: 90vh; overflow-y: auto; padding: 24px; }
 
     @keyframes popIn {
@@ -668,11 +686,23 @@
     .stepper button { width: 32px; height: 32px; border: none; border-radius: 8px; background: var(--white); font-weight: 800; cursor: pointer; }
     .stepper span { font-weight: 800; min-width: 20px; text-align: center; }
 
-    .promo-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 12px; margin-top: 16px; }
-    .promo-card { border: 1px solid var(--line); background: #fcfaf7; border-radius: 16px; padding: 12px; display: flex; flex-direction: column; gap: 8px; }
-    .promo-card-head { display: flex; align-items: center; gap: 10px; }
-    .promo-card-head img { width: 52px; height: 52px; border-radius: 10px; object-fit: cover; }
-    .promo-card select { width: 100%; padding: 7px 9px; border-radius: 8px; border: 1px solid var(--line); font-size: 0.8rem; }
+    .promo-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 10px; margin-top: 12px; }
+    .promo-card { border: 1px solid var(--line); background: #fcfaf7; border-radius: 14px; padding: 10px; display: flex; flex-direction: column; gap: 7px; }
+    .promo-card-head { display: flex; align-items: center; gap: 9px; }
+    .promo-card-head img { width: 44px; height: 44px; border-radius: 9px; object-fit: cover; flex-shrink: 0; }
+    .promo-card select { width: 100%; padding: 6px 8px; border-radius: 8px; border: 1px solid var(--line); font-size: 0.78rem; background: var(--white); }
+
+    .promo-dismiss-row {
+      margin-top: 14px;
+      padding-top: 10px;
+      border-top: 1px solid var(--line);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      font-size: 0.78rem;
+      color: var(--muted);
+    }
 
     /* Cart Drawer */
     .drawer-wrap { position: fixed; inset: 0; background: rgba(15,8,6,0.55); backdrop-filter: blur(4px); display: none; justify-content: flex-end; z-index: 130; }
@@ -762,23 +792,36 @@
 
     .btn-sm-danger { background: #fee2e2; color: #b91c1c; border: none; padding: 6px 10px; border-radius: 8px; font-size: 0.76rem; font-weight: 700; cursor: pointer; }
 
+    /* Upper-Middle Floating Non-Blocking Toast */
     .toast {
       position: fixed;
-      top: 76px;
-      right: 20px;
-      background: var(--ink);
+      top: 22%;
+      left: 50%;
+      transform: translate(-50%, -14px) scale(0.92);
+      background: rgba(23, 21, 20, 0.94);
+      backdrop-filter: blur(8px);
+      -webkit-backdrop-filter: blur(8px);
       color: var(--white);
-      padding: 10px 16px;
-      border-radius: 12px;
-      font-size: 0.85rem;
-      font-weight: 600;
+      border: 1.5px solid rgba(245, 183, 22, 0.55);
+      padding: 12px 22px;
+      border-radius: 999px;
+      font-size: 0.92rem;
+      font-weight: 700;
       opacity: 0;
-      transform: translateY(-8px);
       pointer-events: none;
-      transition: all 0.2s ease;
-      z-index: 160;
+      transition: opacity 0.2s ease, transform 0.25s cubic-bezier(0.16, 1, 0.3, 1);
+      z-index: 200;
+      box-shadow: 0 14px 36px rgba(0, 0, 0, 0.28);
+      text-align: center;
+      max-width: min(90vw, 400px);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
     }
-    .toast.show { opacity: 1; transform: translateY(0); }
+    .toast.show {
+      opacity: 1;
+      transform: translate(-50%, 0) scale(1);
+    }
 
     @media (max-width: 980px) {
       .hero-inner { grid-template-columns: 1fr; }
@@ -789,6 +832,7 @@
       .trust-strip { grid-template-columns: repeat(2, 1fr); }
       .footer-inner { grid-template-columns: repeat(2, 1fr); }
       .nav-links { display: none; }
+      .promo-box { width: min(76vw, 520px); max-height: 60vh; }
     }
 
     @media (max-width: 620px) {
@@ -799,6 +843,13 @@
       .promo-grid { grid-template-columns: 1fr; }
       .footer-inner { grid-template-columns: 1fr; }
       .form-grid { grid-template-columns: 1fr; }
+      .promo-box {
+        width: 86vw;
+        max-width: 420px;
+        max-height: 60vh;
+        padding: 15px 16px;
+        border-radius: 20px;
+      }
     }
   </style>
 </head>
@@ -1065,18 +1116,22 @@
     <div class="modal-box" id="detail-box"></div>
   </div>
 
-  <!-- Promo Modal -->
+  <!-- Compact (~60% viewport) End-of-Year Promo Pop-Up Modal -->
   <div class="backdrop" id="promo-modal" onclick="if(event.target===this) closePromoModal()">
-    <div class="modal-box promo-box">
-      <div style="display:flex; justify-content:space-between; align-items:flex-start; gap:12px; padding-bottom:12px; border-bottom:1px solid var(--line);">
+    <div class="modal-box promo-box" role="dialog" aria-modal="true" aria-label="End-of-Year Sales Promo">
+      <div style="display:flex; justify-content:space-between; align-items:flex-start; gap:10px; padding-bottom:10px; border-bottom:1px solid var(--line);">
         <div>
-          <span style="display:inline-block; background:var(--red); color:#fff; font-size:0.72rem; font-weight:800; padding:4px 10px; border-radius:999px; margin-bottom:6px;">END-OF-YEAR SALES</span>
-          <h3 style="font-size:1.35rem; font-weight:800;">Special Discounted Treats</h3>
-          <p style="font-size:0.84rem; color:var(--muted);">Select any promo deal to add it directly to your bag.</p>
+          <span style="display:inline-block; background:var(--red); color:#fff; font-size:0.68rem; font-weight:800; padding:3px 9px; border-radius:999px; margin-bottom:4px;">END-OF-YEAR SALES</span>
+          <h3 style="font-size:1.18rem; font-weight:800; line-height:1.2;">Special Discounted Treats</h3>
+          <p style="font-size:0.8rem; color:var(--muted);">Tap any deal to add straight to your bag.</p>
         </div>
-        <button onclick="closePromoModal()" style="border:1px solid var(--line); background:var(--bg); width:34px; height:34px; border-radius:50%; font-size:1.2rem; cursor:pointer;">&times;</button>
+        <button onclick="closePromoModal()" aria-label="Close promo" style="border:1px solid var(--line); background:var(--bg); width:32px; height:32px; border-radius:50%; font-size:1.15rem; cursor:pointer; flex-shrink:0;">&times;</button>
       </div>
       <div class="promo-grid" id="promo-grid"></div>
+      <div class="promo-dismiss-row">
+        <span>Mimi's Kitchen • Jambuulo, Kano</span>
+        <button onclick="closePromoModal()" style="background:none; border:none; color:var(--ink); font-weight:700; text-decoration:underline; cursor:pointer; font-size:0.78rem;">Continue to Menu &rarr;</button>
+      </div>
     </div>
   </div>
 
@@ -1120,7 +1175,8 @@
     <div class="modal-box admin-box" id="admin-content"></div>
   </div>
 
-  <div class="toast" id="toast">Added to bag</div>
+  <!-- Upper-Middle Non-Blocking Toast -->
+  <div class="toast" id="toast" role="status" aria-live="polite">Added to cart ✓</div>
 
   <script>
     const WHATSAPP_NUMBER = '2347043372777';
@@ -1153,6 +1209,58 @@
     let adminUnlocked = false;
     let adminTab = 'prices';
     let uploadedImgData = '';
+
+    // Safe Web Audio API Chime & Haptics
+    let audioCtx = null;
+
+    function unlockAudio() {
+      try {
+        const AudioCtx = window.AudioContext || window.webkitAudioContext;
+        if (!AudioCtx) return null;
+        if (!audioCtx) audioCtx = new AudioCtx();
+        if (audioCtx.state === 'suspended') {
+          audioCtx.resume();
+        }
+        return audioCtx;
+      } catch (e) {
+        return null;
+      }
+    }
+
+    document.addEventListener('pointerdown', unlockAudio, { once: true, passive: true });
+
+    function playCartChime() {
+      try {
+        const ctx = unlockAudio();
+        if (!ctx) return;
+        const now = ctx.currentTime;
+        const notes = [
+          { freq: 587.33, start: 0, dur: 0.08, vol: 0.11 },
+          { freq: 880.0, start: 0.055, dur: 0.14, vol: 0.1 }
+        ];
+        notes.forEach(({ freq, start, dur, vol }) => {
+          const osc = ctx.createOscillator();
+          const gain = ctx.createGain();
+          osc.type = 'sine';
+          osc.frequency.setValueAtTime(freq, now + start);
+          gain.gain.setValueAtTime(0.0001, now + start);
+          gain.gain.exponentialRampToValueAtTime(vol, now + start + 0.015);
+          gain.gain.exponentialRampToValueAtTime(0.0001, now + start + dur);
+          osc.connect(gain);
+          gain.connect(ctx.destination);
+          osc.start(now + start);
+          osc.stop(now + start + dur + 0.02);
+        });
+      } catch (e) {}
+    }
+
+    function triggerCartFeedback(itemName) {
+      if (navigator.vibrate) {
+        try { navigator.vibrate(40); } catch (e) {}
+      }
+      playCartChime();
+      showToast(`Added ${itemName} to cart ✓`);
+    }
 
     const fmt = (n) => '₦' + Number(n || 0).toLocaleString('en-NG');
 
@@ -1295,7 +1403,7 @@
               <button onclick="activeDetail.qty++; drawDetail();">+</button>
             </div>
             <button class="btn-red" style="flex:1; justify-content:center;" onclick="confirmDetail()">
-              Add • ${fmt(v.price * qty)}
+              Add to Cart • ${fmt(v.price * qty)}
             </button>
           </div>
         </div>
@@ -1317,8 +1425,8 @@
           <div class="promo-card-head">
             <img src="${d.img}" alt="${d.name}" onerror="this.onerror=null;this.src='${FALLBACK_IMG}'" />
             <div>
-              <strong style="font-size:0.95rem;">${d.name}</strong>
-              <div id="pp-${d.id}" style="font-size:0.86rem;">
+              <strong style="font-size:0.9rem;">${d.name}</strong>
+              <div id="pp-${d.id}" style="font-size:0.82rem;">
                 <strong style="color:var(--red);">${fmt(d.variants[0].newPrice)}</strong>
                 <del style="color:var(--muted); margin-left:4px;">${fmt(d.variants[0].oldPrice)}</del>
               </div>
@@ -1329,7 +1437,7 @@
               ${d.variants.map((v, k) => `<option value="${k}">${v.label} — ${fmt(v.newPrice)}</option>`).join('')}
             </select>
           ` : ''}
-          <button class="btn-ink" style="width:100%; text-align:center;" onclick="claimPromo('${d.id}')">Claim Deal</button>
+          <button class="btn-ink" style="width:100%; text-align:center; padding:8px 12px; font-size:0.8rem;" onclick="claimPromo('${d.id}')">Add to Cart</button>
         </div>
       `).join('');
     }
@@ -1359,7 +1467,7 @@
       else cart.push({ key, name, variant, price, qty });
       saveCart();
       updateCart();
-      showToast(`Added ${qty}x ${name} to bag`);
+      triggerCartFeedback(name);
     }
 
     function changeQty(key, delta) {
@@ -1444,10 +1552,22 @@
     function showToast(txt) {
       const t = document.getElementById('toast');
       t.textContent = txt;
+      t.classList.remove('show');
+      void t.offsetWidth;
       t.classList.add('show');
       clearTimeout(window.tt);
-      window.tt = setTimeout(() => t.classList.remove('show'), 1800);
+      window.tt = setTimeout(() => t.classList.remove('show'), 1500);
     }
+
+    // Escape key dismisses active popups/drawers cleanly
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape') {
+        closePromoModal();
+        closeDetail();
+        closeAdmin();
+        document.getElementById('drawer-wrap').classList.remove('open');
+      }
+    });
 
     // ================= ADMIN DASHBOARD =================
     function openAdminGate() {
@@ -1614,7 +1734,7 @@
                   ${d.variants.map((v, vi) => `
                     <div class="admin-var-box">
                       <label>${v.label} Promo (₦)</label>
-                      <input type="number" value="${v.newPrice}" min="0" onchange="siteConfig.promoDeals[${di}].variants[${vi}].newPrice=Number(this.value); saveConfig(); showToast('Promo price updated');" />
+                      <input type="number" value="${v.newPrice}" min="0" onchange="siteConfig.promoDeals[${di}].variants[${vi}].newPrice=Number(this.value); saveConfig(); showToast('Promo price updated ✓');" />
                     </div>
                   `).join('')}
                 </div>
@@ -1638,7 +1758,7 @@
     function updateProductPrice(pIdx, vIdx, val) {
       siteConfig.menuData[pIdx].variants[vIdx].price = Math.max(0, Number(val) || 0);
       saveConfig();
-      showToast('Price updated');
+      showToast('Price updated ✓');
     }
 
     function deleteProduct(pIdx) {
@@ -1702,7 +1822,7 @@
       saveConfig();
       adminTab = 'prices';
       renderAdmin();
-      showToast(`Added "${name}" to menu!`);
+      showToast(`Added "${name}" to menu ✓`);
     }
 
     function changeAdminPin() {
@@ -1748,7 +1868,7 @@
       a.download = 'index.html';
       a.click();
       URL.revokeObjectURL(a.href);
-      showToast('Downloaded updated index.html!');
+      showToast('Downloaded updated index.html ✓');
     }
 
     // Init
